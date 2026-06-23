@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎨 ilanginlatar
 
-## Getting Started
+> Hapus background gambar secara otomatis, langsung di browser. Gratis, privat, tanpa upload ke server.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+
+---
+
+## ✨ Fitur
+
+- **🤖 AI-Powered** — Penghapusan background otomatis menggunakan model AI (ISNet)
+- **🔒 100% Private** — Semua pemrosesan dilakukan di browser, gambar tidak pernah dikirim ke server
+- **📸 Drag & Drop** — Upload gambar dengan drag-and-drop atau klik tombol upload
+- **🎯 Before/After Slider** — Bandingkan hasil secara interaktif dengan slider geser
+- **⬇️ Download PNG** — Unduh hasil dalam format PNG transparan
+- **⚡ Fast** — Model AI di-cache di browser setelah download pertama
+- **📱 Responsive** — Tampilan optimal di desktop, tablet, dan mobile
+
+## 🎨 Desain
+
+UI menggunakan gaya **Neobrutalism**:
+- Border hitam tebal (3px solid)
+- Hard shadow tanpa blur
+- Palet warna berani: Kuning, Magenta, Biru, Hijau
+- Tipografi besar dengan font [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) & [Inter](https://fonts.google.com/specimen/Inter)
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org/) (App Router) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| Styling | [Tailwind CSS v4](https://tailwindcss.com/) |
+| AI Engine | [@imgly/background-removal](https://github.com/nicolo-ribaudo/background-removal-js) (WASM, client-side) |
+| Deployment | [Vercel](https://vercel.com/) |
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 18.18+ 
+- npm
+
+### Installation
 
 ```bash
+# Clone repository
+git clone https://github.com/Ojannnn-prog/ilangin-latar.git
+cd ilangin-latar
+
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📁 Struktur Project
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+├── components/
+│   ├── Header.tsx              # Judul & badge fitur
+│   ├── UploadZone.tsx          # Drag-and-drop & upload manual
+│   ├── ProcessingOverlay.tsx   # Loading state & progress bar
+│   ├── BeforeAfterSlider.tsx   # Slider interaktif before/after
+│   └── ResultActions.tsx       # Tombol download & upload baru
+├── hooks/
+│   └── useBackgroundRemoval.ts # Custom hook AI processing
+├── globals.css                 # Tema Neobrutalism (Tailwind v4)
+├── layout.tsx                  # Root layout + SEO + Fonts
+└── page.tsx                    # Halaman utama + state management
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔐 Security
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Aplikasi ini dilengkapi security headers untuk production:
 
-## Deploy on Vercel
+| Header | Value |
+|---|---|
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Strict-Transport-Security` | HSTS 1 tahun |
+| `Permissions-Policy` | Camera/mic/geo disabled |
+| `X-XSS-Protection` | `1; mode=block` |
+| `X-Powered-By` | Removed |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔄 Cara Kerja
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+Upload Gambar → Model AI di-load (WASM) → Inferensi di Browser → Hasil PNG Transparan
+```
+
+1. User upload/drag gambar (PNG, JPG, WEBP — max 10MB)
+2. Model AI (~40MB) diunduh dari CDN & di-cache di browser
+3. Background dihapus 100% di client-side menggunakan ISNet neural network
+4. Hasil ditampilkan dalam Before/After Slider interaktif
+5. User download hasil dalam format PNG transparan
+
+## 📝 License
+
+MIT License — bebas digunakan dan dimodifikasi.
+
+---
+
+<p align="center">
+  Made with ❤️ using Next.js & AI
+</p>
